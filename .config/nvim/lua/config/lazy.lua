@@ -1,5 +1,8 @@
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
-if not (vim.uv or vim.loop).fs_stat(lazypath) then
+-- Check for an actual module file, not just the directory, so an interrupted
+-- clone (a lone .git with no checkout) is wiped and retried instead of skipped.
+if not (vim.uv or vim.loop).fs_stat(lazypath .. "/lua/lazy/init.lua") then
+  vim.fn.delete(lazypath, "rf")
   local lazyrepo = "https://github.com/folke/lazy.nvim.git"
   local out = vim.fn.system({ "git", "clone", "--filter=blob:none", "--branch=stable", lazyrepo, lazypath })
   if vim.v.shell_error ~= 0 then
