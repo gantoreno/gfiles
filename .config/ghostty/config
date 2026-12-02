@@ -1,3 +1,5 @@
+font-family = OpenMono Nerd
+
 theme = light:TokyoNight Day,dark:TokyoNight Night
 
 bell-features = system,audio,attention
