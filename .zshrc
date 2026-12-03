@@ -40,7 +40,6 @@ if [[ -d "$HOME/.config/herd-lite/bin" ]]; then
   path=("$HOME/.config/herd-lite/bin" $path)
   export PHP_INI_SCAN_DIR="$HOME/.config/herd-lite/bin:${PHP_INI_SCAN_DIR:-}"
 fi
-[[ -d "$HOME/.antigravity/antigravity/bin" ]] && path=("$HOME/.antigravity/antigravity/bin" $path)
 
 if (( $+commands[zoxide] )); then
   eval "$(zoxide init zsh)"
