@@ -40,4 +40,5 @@ op = "latest"
 "npm:@opencode/cli" = { version = "latest", allow_low_downloads = true, allow_builds = ["@opencode/cli"] }
 claude-code = "latest"
 codex = "latest"
+agy = "latest"
 "github:can1357/oh-my-pi" = "latest"
