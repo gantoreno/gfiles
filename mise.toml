@@ -32,8 +32,6 @@ min_version = "2026.10.17"
 "~/.config/opencode" = ".config/opencode"
 # Make personal tool versions available outside this repository.
 "~/.config/mise/config.toml" = ".config/mise/config.toml"
-# Link only user-authored Claude Code settings; ~/.claude also holds sessions and credentials.
-"~/.claude/settings.json" = ".claude/settings.json"
 # Link only configuration; Oh My Pi sessions, caches, and credentials stay local.
 "~/.omp/agent/config.yml" = ".omp/agent/config.yml"
 

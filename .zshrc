@@ -67,7 +67,6 @@ setopt noautocd
 # Aliases
 alias vim="nvim"
 
-alias cc="claude"
 alias oc="opencode"
 # Start Oh My Pi with the downloaded local model.
 alias ompl="omp --model ollama/qwen3.5:4b-16k"

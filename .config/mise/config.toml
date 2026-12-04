@@ -38,7 +38,6 @@ op = "latest"
 # published in September 2026, so approve its package-age check explicitly.
 # Its reviewed postinstall selects and links the platform-specific binary.
 "npm:@opencode/cli" = { version = "latest", allow_low_downloads = true, allow_builds = ["@opencode/cli"] }
-claude-code = "latest"
 codex = "latest"
 agy = "latest"
 "github:can1357/oh-my-pi" = "latest"
