@@ -1,2 +1,0 @@
-FROM qwen3.5:4b-q4_K_M
-PARAMETER num_ctx 16384

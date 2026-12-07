@@ -9,7 +9,3 @@
 # Machine-local mise overrides
 mise.local.toml
 mise.*.local.toml
-
-
-# Oh My Pi runtime locks beside linked configuration
-.omp/agent/*.lock

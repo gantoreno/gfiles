@@ -19,9 +19,8 @@ My personal macOS and Linux dotfiles for a small, terminal-first development env
 
 - **Terminal:** [Ghostty](https://ghostty.org/) with Tokyo Night
 - **Shell:** [Zsh](https://www.zsh.org/) with [Oh My Zsh](https://ohmyz.sh/) and the Robby Russell theme
-- **Multiplexer:** [tmux](https://github.com/tmux/tmux) with [TPM](https://github.com/tmux-plugins/tpm), tmux-sensible, and [tmux-powerkit](https://github.com/gantoreno/tmux-powerkit)
-- **Editor:** [Neovim](https://neovim.io/) with [LazyVim](https://www.lazyvim.org/), Tokyo Night, tmux navigation, and Sidekick
-- **AI tooling:** Codex CLI, [Antigravity CLI](https://github.com/google-antigravity/antigravity-cli), [OpenCode](https://opencode.ai/), and [Oh My Pi](https://github.com/can1357/oh-my-pi) with local [Ollama](https://ollama.com/) models
+- **Editor:** [Neovim](https://neovim.io/) with [LazyVim](https://www.lazyvim.org/), Tokyo Night, and Sidekick
+- **AI tooling:** Codex CLI, [Antigravity CLI](https://github.com/google-antigravity/antigravity-cli), and [OpenCode](https://opencode.ai/) with local [Ollama](https://ollama.com/) models
 
 The shell activates mise, through the Oh My Zsh plugin, and zoxide. On the hosts named `forge` and `atlas`, it also runs Fastfetch at startup and uses the Starship prompt; other hosts keep the Robby Russell theme. Mise selects the Node, Python, Go, Rust, Java, Bun, and pnpm versions; fnm, SDKMAN activation, and direnv hooks are no longer needed.
 
@@ -33,12 +32,9 @@ The repository mirrors the home directory: each path below is the same here and 
 | --- | --- |
 | `.zshenv` | Mise shims for non-interactive shells |
 | `.zshrc` | Interactive shell, PATH, plugins, and aliases |
-| `.tmux.conf` | tmux behavior, navigation, and theme |
 | `.config/ghostty` | Terminal appearance and window defaults |
 | `.config/nvim` | LazyVim configuration and plugin lockfile |
 | `.config/opencode` | OpenCode provider, model, and MCP configuration |
-| `.omp/agent/config.yml` | Oh My Pi appearance and preferences |
-| `.config/ollama/Modelfile.qwen3.5-4b-16k` | Reproducible local coding-model preset |
 | `.config/mise/config.toml` | Personal tool versions and mise settings |
 
 ## Installation
@@ -70,7 +66,7 @@ mise bootstrap --dry-run
 mise bootstrap
 ```
 
-Bootstrap installs the declared native packages, clones Oh My Zsh and TPM, creates the dotfile links, installs the development tools, and then runs a hook in which TPM installs the tmux plugins. On Linux, a hook after the native packages also generates the `en_US.UTF-8` locale for Homebrew's glibc. Open a new Zsh shell afterward.
+Bootstrap installs the declared native packages, clones Oh My Zsh, creates the dotfile links, and installs the development tools. On Linux, a hook after the native packages also generates the `en_US.UTF-8` locale for Homebrew's glibc. Open a new Zsh shell afterward.
 
 On Linux, bootstrap does not change your login shell, and the Zsh it installs lives under the Linuxbrew prefix, outside the default `PATH`. Until Zsh is the login shell, `.zshrc` never runs: mise is not activated, so installed tools such as `codex` are not on `PATH`. Register Zsh as a login shell, select it, and log in again:
 
@@ -83,11 +79,11 @@ chsh -s /home/linuxbrew/.linuxbrew/bin/zsh
 
 The native `brew:` package installer is built into mise and supports both target platforms; a separate Homebrew CLI is not required on Linux. Existing Homebrew packages count as installed. Bootstrap installs missing packages without upgrading existing ones. Prefix creation on Linux may require sudo. Native packages follow their package source's available versions.
 
-Homebrew's Linux bottles are built on Ubuntu 24.04 and can require glibc up to 2.39. On older hosts, such as Ubuntu 22.04 (glibc 2.35), they fail with ``version `GLIBC_2.38' not found``. Homebrew adds its own glibc in that case, but mise's installer does not, so `mise.toml` declares `brew:glibc` on every Linux host. Brewed programs then load Homebrew's glibc through `/home/linuxbrew/.linuxbrew/lib/ld.so`. Mise skips glibc's locale setup step, so the hook generates `en_US.UTF-8`; without it, tmux exits with `invalid LC_ALL, LC_CTYPE or LANG`.
+Homebrew's Linux bottles are built on Ubuntu 24.04 and can require glibc up to 2.39. On older hosts, such as Ubuntu 22.04 (glibc 2.35), they fail with ``version `GLIBC_2.38' not found``. Homebrew adds its own glibc in that case, but mise's installer does not, so `mise.toml` declares `brew:glibc` on every Linux host. Brewed programs then load Homebrew's glibc through `/home/linuxbrew/.linuxbrew/lib/ld.so`. Mise skips glibc's locale setup step, so the hook generates `en_US.UTF-8` for brewed programs.
 
 ## Tools and updates
 
-The declared tools cover the terminal environment in this repository: language runtimes, pnpm, Yarn (classic), uv, lazygit, zoxide, ripgrep, fd, fzf, GitHub CLI, Vercel CLI, 1Password CLI, aws-mfa, Codex CLI, Antigravity CLI (`agy`), OpenCode, and Oh My Pi, plus Git, GCC, Zsh, Starship, Fastfetch, tmux, Neovim, and Ollama as native packages. Neovim is installed by `mise bootstrap` through `brew:neovim`, and its configuration is linked to `~/.config/nvim`. Existing Neovim installations, including Homebrew HEAD builds, are preserved. OpenCode uses the same `@opencode/cli` npm distribution as the original setup. aws-mfa is installed with the pipx backend, which uses the declared uv. This is a curated tool list, not a snapshot of every application installed on the Mac.
+The declared tools cover the terminal environment in this repository: language runtimes, pnpm, Yarn (classic), uv, lazygit, zoxide, ripgrep, fd, fzf, GitHub CLI, Vercel CLI, 1Password CLI, aws-mfa, Codex CLI, Antigravity CLI (`agy`), and OpenCode, plus Git, GCC, Zsh, Starship, Fastfetch, Neovim, and Ollama as native packages. Neovim is installed by `mise bootstrap` through `brew:neovim`, and its configuration is linked to `~/.config/nvim`. Existing Neovim installations, including Homebrew HEAD builds, are preserved. OpenCode uses the same `@opencode/cli` npm distribution as the original setup. aws-mfa is installed with the pipx backend, which uses the declared uv. This is a curated tool list, not a snapshot of every application installed on the Mac.
 
 The `brew:gcc` package uses versioned executables on both macOS and Linux, such as `gcc-16` and `g++-16`. It does not provide an unversioned `gcc` command. Check with `gcc-16 --version` (adjust the suffix for the installed major version), and select it for builds with `CC=gcc-16 CXX=g++-16`. On macOS, `/usr/bin/gcc` is Apple Clang.
 
@@ -98,7 +94,7 @@ From the repository root:
 ```sh
 mise install                      # Install missing development tools
 mise bootstrap packages status    # Inspect native package state
-mise bootstrap repos update       # Pull Oh My Zsh and TPM
+mise bootstrap repos update       # Pull Oh My Zsh
 mise outdated                     # See available development-tool updates
 mise upgrade                      # Install them; old versions are pruned later
 mise self-update                  # Update mise itself
@@ -121,36 +117,10 @@ mise bootstrap dotfiles status
 
 Existing real files or directories at a target cause a conflict. Back them up outside the target path before applying; the normal setup does not force replacements. Existing links pointing elsewhere are replaced. To remove a link while preserving its source, use `mise bootstrap dotfiles unapply '~/.config/nvim'` from the repository root. Keep the checkout in place while its links are in use.
 
-## Local coding with Oh My Pi
-
-Install a current Ollama release and start its local service. On macOS, an existing Homebrew installation can be updated with `brew upgrade ollama` followed by `brew services restart ollama`. Then, from this repository:
-
-```sh
-mise run ollama-coder
-```
-
-The task downloads Qwen3.5 4B in Q4_K_M quantization (about 3.3 GB) and creates `qwen3.5:4b-16k` with a 16,384-token context window. Downloads require internet access; inference and local file/command tools work offline afterward. Model weights stay in Ollama's machine-local storage.
-
-Open a new shell and run `ompl`, or run `omp` directly. The explicit command is:
-
-```sh
-omp --model ollama/qwen3.5:4b-16k
-```
-
-Oh My Pi discovers Ollama automatically; no custom provider configuration is needed. The only model preference is the default local Qwen model. Web tools, MCP discovery, skills, reasoning, background roles, fallback, and update checks use Oh My Pi's defaults. Qwen inference runs on the Mac with or without an internet connection; online integrations need connectivity independently.
-
-After a session, release the model's memory immediately with:
-
-```sh
-ollama stop qwen3.5:4b-16k
-```
-
-Only `config.yml` is linked into `~/.omp/agent`; sessions, databases, caches, and credentials stay machine-local. Back up an existing real configuration file before first applying the link with `mise bootstrap dotfiles apply`.
-
 ## Machine-specific setup
 
 - Install Ghostty, VS Code, and other desktop applications separately for each OS. The shell uses Neovim as its editor when `code` is unavailable.
-- Bootstrap installs tmux plugins; inside tmux, `prefix + I` does the same and `prefix + U` updates them. LazyVim installs its plugins when Neovim starts.
+- LazyVim installs its plugins when Neovim starts.
 - Ollama's service and models are separate from its CLI installation. The configured `qwen3:1.7b-8k` model must exist on the target machine.
 - The OpenCode configuration contains a machine-specific Pencil MCP executable path. Update or disable that entry on another machine.
 - Existing fnm, SDKMAN, and direnv installations are left on disk, but the shell no longer activates them. Language packages installed globally under old runtimes may need reinstalling for mise's runtimes.

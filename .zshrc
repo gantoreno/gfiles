@@ -68,8 +68,6 @@ setopt noautocd
 alias vim="nvim"
 
 alias oc="opencode"
-# Start Oh My Pi with the downloaded local model.
-alias ompl="omp --model ollama/qwen3.5:4b-16k"
 
 alias lzg="lazygit"
 
@@ -81,7 +79,6 @@ alias gsp="git status --porcelain"
 
 alias zshconfig="vim $HOME/.zshrc"
 alias vimconfig="vim $HOME/.config/nvim/init.lua"
-alias tmuxconfig="vim $HOME/.tmux.conf"
 alias ghosttyconfig="vim $HOME/.config/ghostty/config"
 alias opencodeconfig="vim $HOME/.config/opencode/opencode.json"
 
