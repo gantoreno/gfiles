@@ -47,7 +47,7 @@ curl https://mise.run | sh
 
 It puts the executable in `~/.local/bin`; add that directory to `PATH` before continuing. On macOS, Git ships with the Xcode Command Line Tools (`xcode-select --install`). On Linux, install Git and the native build prerequisites for your distribution; see the [mise installation instructions](https://mise.jdx.dev/installing-mise.html) for other methods.
 
-Node's prebuilt Linux binaries also load `libatomic.so.1`, which minimal Debian and Ubuntu installs omit. Without it, Node fails to install, mise skips the npm-based tools that depend on it (Vercel CLI and OpenCode), and bootstrap stops before its hooks run. Install it first; other distributions package it as `libatomic`:
+Node's prebuilt Linux binaries also load `libatomic.so.1`, which minimal Debian and Ubuntu installs omit. Without it, Node fails to install, mise skips the npm-based tools that depend on it (such as Vercel CLI), and bootstrap stops before its hooks run. Install it first; other distributions package it as `libatomic`:
 
 ```sh
 sudo apt install libatomic1
@@ -83,7 +83,7 @@ Homebrew's Linux bottles are built on Ubuntu 24.04 and can require glibc up to 2
 
 ## Tools and updates
 
-The declared tools cover the terminal environment in this repository: language runtimes, pnpm, Yarn (classic), uv, lazygit, zoxide, ripgrep, fd, fzf, GitHub CLI, Vercel CLI, 1Password CLI, aws-mfa, Codex CLI, Antigravity CLI (`agy`), and OpenCode, plus Git, GCC, Zsh, Starship, Fastfetch, Neovim, and Ollama as native packages. Neovim is installed by `mise bootstrap` through `brew:neovim`, and its configuration is linked to `~/.config/nvim`. Existing Neovim installations, including Homebrew HEAD builds, are preserved. OpenCode uses the same `@opencode/cli` npm distribution as the original setup. aws-mfa is installed with the pipx backend, which uses the declared uv. This is a curated tool list, not a snapshot of every application installed on the Mac.
+The declared tools cover the terminal environment in this repository: language runtimes, pnpm, Yarn (classic), uv, Starship, Fastfetch, lazygit, zoxide, ripgrep, fd, fzf, GitHub CLI, flyctl, mkcert, Caddy, Vercel CLI, 1Password CLI, aws-mfa, Codex CLI, and Antigravity CLI (`agy`), plus Git, GCC, Zsh, Neovim, and Ollama as native packages. Neovim is installed by `mise bootstrap` through `brew:neovim`, and its configuration is linked to `~/.config/nvim`. Existing Neovim installations, including Homebrew HEAD builds, are preserved. aws-mfa is installed with the pipx backend, which uses the declared uv. This is a curated tool list, not a snapshot of every application installed on the Mac.
 
 The `brew:gcc` package uses versioned executables on both macOS and Linux, such as `gcc-16` and `g++-16`. It does not provide an unversioned `gcc` command. Check with `gcc-16 --version` (adjust the suffix for the installed major version), and select it for builds with `CC=gcc-16 CXX=g++-16`. On macOS, `/usr/bin/gcc` is Apple Clang.
 

@@ -19,12 +19,17 @@ pnpm = "latest"
 # Yarn 1 (classic); projects select Berry through their packageManager field.
 yarn = "1"
 uv = "latest"
+starship = "latest"
+fastfetch = "latest"
 lazygit = "latest"
 zoxide = "latest"
 ripgrep = "latest"
 gh = "latest"
 fd = "latest"
 fzf = "latest"
+flyctl = "latest"
+mkcert = "latest"
+caddy = "latest"
 # Vercel publishes the CLI (58.5.1+) and its @vercel/* dependencies from a
 # private repository, where npm cannot attach provenance, so aube's
 # no-downgrade trust policy rejects them. The CLI's integrity is listed at

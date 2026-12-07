@@ -6,11 +6,8 @@ min_version = "2026.10.17"
 "brew:git" = "latest"
 "brew:gcc" = "latest"
 "brew:zsh" = "latest"
-"brew:starship" = "latest"
-"brew:fastfetch" = "latest"
 "brew:neovim" = "latest"
 "brew:ollama" = "latest"
-"brew:pipx" = "latest"
 # Linux bottles target Ubuntu 24.04's glibc 2.39; older hosts (Ubuntu 22.04
 # has 2.35) need Homebrew's glibc, which Homebrew would add automatically.
 "brew:glibc" = { os = "linux" }
