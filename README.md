@@ -20,7 +20,7 @@ My personal macOS and Linux dotfiles for a small, terminal-first development env
 - **Terminal:** [Ghostty](https://ghostty.org/) with Tokyo Night
 - **Shell:** [Zsh](https://www.zsh.org/) with [Oh My Zsh](https://ohmyz.sh/) and the Robby Russell theme
 - **Editor:** [Neovim](https://neovim.io/) with [LazyVim](https://www.lazyvim.org/), Tokyo Night, and Sidekick
-- **AI tooling:** Codex CLI, [Antigravity CLI](https://github.com/google-antigravity/antigravity-cli), and [OpenCode](https://opencode.ai/) with local [Ollama](https://ollama.com/) models
+- **AI tooling:** Codex CLI, [Antigravity CLI](https://github.com/google-antigravity/antigravity-cli), and [Ollama](https://ollama.com/)
 
 The shell activates mise, through the Oh My Zsh plugin, and zoxide. On the hosts named `forge` and `atlas`, it also runs Fastfetch at startup and uses the Starship prompt; other hosts keep the Robby Russell theme. Mise selects the Node, Python, Go, Rust, Java, Bun, and pnpm versions; fnm, SDKMAN activation, and direnv hooks are no longer needed.
 
@@ -34,7 +34,6 @@ The repository mirrors the home directory: each path below is the same here and 
 | `.zshrc` | Interactive shell, PATH, plugins, and aliases |
 | `.config/ghostty` | Terminal appearance and window defaults |
 | `.config/nvim` | LazyVim configuration and plugin lockfile |
-| `.config/opencode` | OpenCode provider, model, and MCP configuration |
 | `.config/mise/config.toml` | Personal tool versions and mise settings |
 
 ## Installation
@@ -107,7 +106,7 @@ Development tools track `latest`, except Node (`lts`), Java (the `jetbrains-jcef
 
 ## Dotfiles
 
-Mise creates explicit file and directory symlinks from the `[dotfiles]` table in `mise.toml`; only listed paths are linked. Whole-directory links mean files an application creates in `~/.config/nvim`, `~/.config/ghostty`, or `~/.config/opencode` land in this repository.
+Mise creates explicit file and directory symlinks from the `[dotfiles]` table in `mise.toml`; only listed paths are linked. Whole-directory links mean files an application creates in `~/.config/nvim` or `~/.config/ghostty` land in this repository.
 
 ```sh
 mise bootstrap dotfiles apply --dry-run
@@ -121,8 +120,7 @@ Existing real files or directories at a target cause a conflict. Back them up ou
 
 - Install Ghostty, VS Code, and other desktop applications separately for each OS. The shell uses Neovim as its editor when `code` is unavailable.
 - LazyVim installs its plugins when Neovim starts.
-- Ollama's service and models are separate from its CLI installation. The configured `qwen3:1.7b-8k` model must exist on the target machine.
-- The OpenCode configuration contains a machine-specific Pencil MCP executable path. Update or disable that entry on another machine.
+- Ollama's service and models are separate from its CLI installation.
 - Existing fnm, SDKMAN, and direnv installations are left on disk, but the shell no longer activates them. Language packages installed globally under old runtimes may need reinstalling for mise's runtimes.
 
 ## License

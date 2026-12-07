@@ -67,8 +67,6 @@ setopt noautocd
 # Aliases
 alias vim="nvim"
 
-alias oc="opencode"
-
 alias lzg="lazygit"
 
 alias gck="git checkout"
@@ -80,7 +78,6 @@ alias gsp="git status --porcelain"
 alias zshconfig="vim $HOME/.zshrc"
 alias vimconfig="vim $HOME/.config/nvim/init.lua"
 alias ghosttyconfig="vim $HOME/.config/ghostty/config"
-alias opencodeconfig="vim $HOME/.config/opencode/opencode.json"
 
 # Remote hosts' startup summary and prompt. Initialize after Oh My Zsh.
 if [[ "$HOST" == (forge|atlas) ]]; then

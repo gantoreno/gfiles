@@ -23,7 +23,6 @@ min_version = "2026.10.17"
 "~/.zshrc" = ".zshrc"
 "~/.config/nvim" = ".config/nvim"
 "~/.config/ghostty" = ".config/ghostty"
-"~/.config/opencode" = ".config/opencode"
 # Make personal tool versions available outside this repository.
 "~/.config/mise/config.toml" = ".config/mise/config.toml"
 
