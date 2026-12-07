@@ -34,10 +34,6 @@ vercel = { version = "latest", trust_policy_excludes = ["vercel", "@vercel/*"] }
 op = "latest"
 # pipx installs through uv when it is available.
 "pipx:aws-mfa" = "latest"
-# This scoped package is the existing OpenCode distribution. It was first
-# published in September 2026, so approve its package-age check explicitly.
-# Its reviewed postinstall selects and links the platform-specific binary.
-"npm:@opencode/cli" = { version = "latest", allow_low_downloads = true, allow_builds = ["@opencode/cli"] }
 codex = "latest"
 agy = "latest"
 "github:can1357/oh-my-pi" = "latest"
