@@ -17,7 +17,7 @@ java = "jetbrains-jcef-21"
 bun = "latest"
 pnpm = "latest"
 # Yarn 1 (classic); projects select Berry through their packageManager field.
-yarn = "1"
+yarn = "4"
 uv = "latest"
 starship = "latest"
 fastfetch = "latest"
