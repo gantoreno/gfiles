@@ -20,7 +20,7 @@ My personal macOS and Linux dotfiles for a small, terminal-first development env
 - **Terminal:** [Ghostty](https://ghostty.org/) with Tokyo Night
 - **Shell:** [Zsh](https://www.zsh.org/) with [Oh My Zsh](https://ohmyz.sh/) and the Robby Russell theme
 - **Editor:** [Neovim](https://neovim.io/) with [LazyVim](https://www.lazyvim.org/), Tokyo Night, and Sidekick
-- **AI tooling:** Codex CLI, [Antigravity CLI](https://github.com/google-antigravity/antigravity-cli), and [Ollama](https://ollama.com/)
+- **AI tooling:** Codex CLI, Claude Code, [Antigravity CLI](https://github.com/google-antigravity/antigravity-cli), and [Ollama](https://ollama.com/)
 
 The shell activates mise, through the Oh My Zsh plugin, and zoxide. On the hosts named `forge` and `atlas`, it also runs Fastfetch at startup and uses the Starship prompt; other hosts keep the Robby Russell theme. Mise selects the Node, Python, Go, Rust, Java, Bun, and pnpm versions; fnm, SDKMAN activation, and direnv hooks are no longer needed.
 
@@ -35,6 +35,7 @@ The repository mirrors the home directory: each path below is the same here and 
 | `.config/ghostty` | Terminal appearance and window defaults |
 | `.config/nvim` | LazyVim configuration and plugin lockfile |
 | `.config/mise/config.toml` | Personal tool versions and mise settings |
+| `.claude/settings.json` | Claude Code settings and enabled plugins |
 
 ## Installation
 
@@ -82,7 +83,7 @@ Homebrew's Linux bottles are built on Ubuntu 24.04 and can require glibc up to 2
 
 ## Tools and updates
 
-The declared tools cover the terminal environment in this repository: language runtimes, pnpm, Yarn (classic), uv, Starship, Fastfetch, lazygit, zoxide, ripgrep, fd, fzf, GitHub CLI, flyctl, mkcert, Caddy, Vercel CLI, 1Password CLI, aws-mfa, Codex CLI, and Antigravity CLI (`agy`), plus Git, GCC, Zsh, Neovim, and Ollama as native packages. Neovim is installed by `mise bootstrap` through `brew:neovim`, and its configuration is linked to `~/.config/nvim`. Existing Neovim installations, including Homebrew HEAD builds, are preserved. aws-mfa is installed with the pipx backend, which uses the declared uv. This is a curated tool list, not a snapshot of every application installed on the Mac.
+The declared tools cover the terminal environment in this repository: language runtimes, pnpm, Yarn (classic), uv, Starship, Fastfetch, lazygit, zoxide, ripgrep, fd, fzf, GitHub CLI, flyctl, mkcert, Caddy, Vercel CLI, 1Password CLI, aws-mfa, Codex CLI, Claude Code, and Antigravity CLI (`agy`), plus Git, GCC, Zsh, Neovim, and Ollama as native packages. Neovim is installed by `mise bootstrap` through `brew:neovim`, and its configuration is linked to `~/.config/nvim`. Existing Neovim installations, including Homebrew HEAD builds, are preserved. aws-mfa is installed with the pipx backend, which uses the declared uv. This is a curated tool list, not a snapshot of every application installed on the Mac.
 
 The `brew:gcc` package uses versioned executables on both macOS and Linux, such as `gcc-16` and `g++-16`. It does not provide an unversioned `gcc` command. Check with `gcc-16 --version` (adjust the suffix for the installed major version), and select it for builds with `CC=gcc-16 CXX=g++-16`. On macOS, `/usr/bin/gcc` is Apple Clang.
 
@@ -121,6 +122,13 @@ Existing real files or directories at a target cause a conflict. Back them up ou
 - Install Ghostty, VS Code, and other desktop applications separately for each OS. The shell uses Neovim as its editor when `code` is unavailable.
 - LazyVim installs its plugins when Neovim starts.
 - Ollama's service and models are separate from its CLI installation.
+- `.zshrc` sources an untracked `~/.zshrc.local` for machine-local settings and secrets. Claude Code is configured for Amazon Bedrock; put the token there with `chmod 600 ~/.zshrc.local`:
+
+  ```sh
+  export AWS_BEARER_TOKEN_BEDROCK=...
+  ```
+
+- Only `~/.claude/settings.json` is linked; history, sessions, project memory, and app-installed skills stay local. Plugins listed under `enabledPlugins` install on first launch. Claude Code writes settings changes, such as toggled plugins, through the link into this repository, so review them before committing.
 - Existing fnm, SDKMAN, and direnv installations are left on disk, but the shell no longer activates them. Language packages installed globally under old runtimes may need reinstalling for mise's runtimes.
 
 ## License
