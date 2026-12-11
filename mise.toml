@@ -25,6 +25,15 @@ min_version = "2026.10.17"
 "~/.config/ghostty" = ".config/ghostty"
 # Make personal tool versions available outside this repository.
 "~/.config/mise/config.toml" = ".config/mise/config.toml"
+# Rendered, not linked: the token comes from the environment, and GUI apps
+# such as T3 Code only see what Claude Code reads from this file. The rest of
+# ~/.claude is local state and history.
+"~/.claude/settings.json" = { source = ".claude/settings.json.tera", mode = "template", permissions = "0600" }
+
+# Read from the environment at apply time; ~/.zshrc.local exports it.
+[bootstrap.secrets.bedrock_token]
+env = "AWS_BEARER_TOKEN_BEDROCK"
+description = "Amazon Bedrock API key for Claude Code"
 
 # Hooks run on every bootstrap, so each step must be safe to repeat.
 [bootstrap.hooks.post-packages]

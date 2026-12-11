@@ -88,3 +88,7 @@ if [[ "$HOST" == (forge|atlas) ]]; then
     eval "$(starship init zsh)"
   fi
 fi
+
+# Machine-local settings and secrets, such as AWS_BEARER_TOKEN_BEDROCK, which
+# `mise bootstrap` renders into ~/.claude/settings.json. Not tracked here.
+[[ -r "$HOME/.zshrc.local" ]] && source "$HOME/.zshrc.local"
