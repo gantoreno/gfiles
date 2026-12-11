@@ -25,8 +25,6 @@ min_version = "2026.10.17"
 "~/.config/ghostty" = ".config/ghostty"
 # Make personal tool versions available outside this repository.
 "~/.config/mise/config.toml" = ".config/mise/config.toml"
-# Only Claude Code's settings; the rest of ~/.claude is local state and history.
-"~/.claude/settings.json" = ".claude/settings.json"
 
 # Hooks run on every bootstrap, so each step must be safe to repeat.
 [bootstrap.hooks.post-packages]
