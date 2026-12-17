@@ -119,7 +119,8 @@ Existing real files or directories at a target cause a conflict. Back them up ou
 
 ## Machine-specific setup
 
-- Install Ghostty, VS Code, and other desktop applications separately for each OS. The shell uses Neovim as its editor when `code` is unavailable.
+- On macOS, `mise bootstrap` installs Ghostty through `brew-cask:ghostty` and leaves updates to Ghostty. On Linux, the same command installs the [community AppImage](https://github.com/pkgforge-dev/ghostty-appimage) for x86_64 or ARM64. Run `ghostty` from a new Zsh shell and update it with `mise upgrade github:pkgforge-dev/ghostty-appimage`. The AppImage does not install a desktop launcher.
+- Install VS Code and other desktop applications separately on both platforms. The shell uses Neovim as its editor when `code` is unavailable.
 - LazyVim installs its plugins when Neovim starts.
 - Ollama's service and models are separate from its CLI installation.
 - Claude Code uses Amazon Bedrock. Its token lives in an untracked `~/.zshrc.local`, which `.zshrc` sources. Create it before bootstrapping, then open a new shell:

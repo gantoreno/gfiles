@@ -42,3 +42,12 @@ op = "latest"
 codex = "latest"
 agy = "latest"
 claude = "latest"
+
+# Community AppImages for Linux. macOS uses the Homebrew cask in mise.toml.
+[tools."github:pkgforge-dev/ghostty-appimage"]
+version = "latest"
+os = ["linux"]
+format = "raw"
+bin = "ghostty"
+platforms.linux-x64.asset_pattern = "Ghostty-*-x86_64.AppImage"
+platforms.linux-arm64.asset_pattern = "Ghostty-*-aarch64.AppImage"
