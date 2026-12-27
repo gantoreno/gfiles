@@ -46,3 +46,16 @@ run = [
 [tasks.check]
 description = "Check shell syntax"
 run = "zsh -n .zshrc .zshenv"
+
+# Emil Kowalski's agent skills, installed globally into ~/.agents/skills and
+# linked into ~/.claude/skills. The skills CLI can't restore global skills from
+# its lock file, so this list is the record. Reinstalling is safe to repeat.
+[tasks.skills]
+description = "Install global agent skills"
+run = [
+  "npx -y skills@latest add emilkowalski/skills -g -y --skill animate-expo animation-vocabulary apple-design ask-sonner break-ui choreograph emil-design-eng improve-animations learn-taste mobile-native pick-ui-library prototype ui-research write-swift",
+]
+
+# `mise bootstrap` runs this task after installing tools, so npx is available.
+[tasks.bootstrap]
+depends = ["skills"]

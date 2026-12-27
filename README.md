@@ -66,7 +66,7 @@ mise bootstrap --dry-run
 mise bootstrap
 ```
 
-Bootstrap installs the declared native packages, clones Oh My Zsh, creates the dotfile links, and installs the development tools. On Linux, a hook after the native packages also generates the `en_US.UTF-8` locale for Homebrew's glibc. Open a new Zsh shell afterward.
+Bootstrap installs the declared native packages, clones Oh My Zsh, creates the dotfile links, and installs the development tools. It then runs the `skills` task, which installs the global agent skills listed in `mise.toml`. On Linux, a hook after the native packages also generates the `en_US.UTF-8` locale for Homebrew's glibc. Open a new Zsh shell afterward.
 
 On Linux, bootstrap does not change your login shell, and the Zsh it installs lives under the Linuxbrew prefix, outside the default `PATH`. Until Zsh is the login shell, `.zshrc` never runs: mise is not activated, so installed tools such as `codex` are not on `PATH`. Register Zsh as a login shell, select it, and log in again:
 
@@ -131,6 +131,7 @@ Existing real files or directories at a target cause a conflict. Back them up ou
 
   Bootstrap renders `~/.claude/settings.json` from the template with the token filled in, so Claude Code authenticates however it starts, including from desktop apps such as T3 Code that don't pass shell variables through. Bootstrap stops if the variable is unset; `mise bootstrap --prompt-secrets` asks for it instead.
 - The rendered settings file is a copy, not a link. Settings Claude Code changes itself, such as toggled plugins, stay local until you copy them into the template, and the next apply warns before overwriting them. The rest of `~/.claude` (history, sessions, project memory, and app-installed skills) is not tracked.
+- Emil Kowalski's agent skills are listed in the `skills` task in `mise.toml`, not copied into this repository. The task installs them into `~/.agents/skills` and links them into `~/.claude/skills`. To add one, run `npx skills add emilkowalski/skills --skill NAME -g`, then add the name to the task. `mise run skills` reinstalls them all at their latest versions. Skills that apps install for themselves, such as Ardia's, are left to those apps.
 - Existing fnm, SDKMAN, and direnv installations are left on disk, but the shell no longer activates them. Language packages installed globally under old runtimes may need reinstalling for mise's runtimes.
 
 ## License
