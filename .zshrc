@@ -54,7 +54,8 @@ fi
 # Oh My Zsh initializes completions, including Docker when installed.
 [[ -d "$HOME/.docker/completions" ]] && fpath=("$HOME/.docker/completions" $fpath)
 export ZSH="$HOME/.oh-my-zsh"
-export ZSH_THEME="robbyrussell"
+# Starship draws the prompt, initialized below, so Oh My Zsh loads no theme.
+export ZSH_THEME=""
 # The mise plugin activates mise, which replaces fnm, SDKMAN shell activation,
 # and per-project environment hooks. It also regenerates mise's completion
 # whenever the binary changes, such as after `mise self-update`.
@@ -79,14 +80,14 @@ alias zshconfig="vim $HOME/.zshrc"
 alias vimconfig="vim $HOME/.config/nvim/init.lua"
 alias ghosttyconfig="vim $HOME/.config/ghostty/config"
 
-# Remote hosts' startup summary and prompt. Initialize after Oh My Zsh.
-if [[ "$HOST" == (forge|atlas) ]]; then
-  if (( $+commands[fastfetch] )); then
-    fastfetch
-  fi
-  if (( $+commands[starship] )); then
-    eval "$(starship init zsh)"
-  fi
+# Remote hosts' startup summary.
+if [[ "$HOST" == (forge|atlas) ]] && (( $+commands[fastfetch] )); then
+  fastfetch
+fi
+
+# Prompt. Initialize after Oh My Zsh.
+if (( $+commands[starship] )); then
+  eval "$(starship init zsh)"
 fi
 
 # Machine-local settings and secrets, such as AWS_BEARER_TOKEN_BEDROCK, which

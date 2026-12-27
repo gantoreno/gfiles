@@ -18,11 +18,11 @@ My personal macOS and Linux dotfiles for a small, terminal-first development env
 ## Setup
 
 - **Terminal:** [Ghostty](https://ghostty.org/) with Tokyo Night
-- **Shell:** [Zsh](https://www.zsh.org/) with [Oh My Zsh](https://ohmyz.sh/) and the Robby Russell theme
+- **Shell:** [Zsh](https://www.zsh.org/) with [Oh My Zsh](https://ohmyz.sh/) and the [Starship](https://starship.rs/) prompt
 - **Editor:** [Neovim](https://neovim.io/) with [LazyVim](https://www.lazyvim.org/), Tokyo Night, and Sidekick
 - **AI tooling:** Codex CLI, Claude Code, [Antigravity CLI](https://github.com/google-antigravity/antigravity-cli), and [Ollama](https://ollama.com/)
 
-The shell activates mise, through the Oh My Zsh plugin, and zoxide. On the hosts named `forge` and `atlas`, it also runs Fastfetch at startup and uses the Starship prompt; other hosts keep the Robby Russell theme. Mise selects the Node, Python, Go, Rust, Java, Bun, and pnpm versions; fnm, SDKMAN activation, and direnv hooks are no longer needed.
+The shell activates mise, through the Oh My Zsh plugin, and zoxide. Every host uses the Starship prompt; the hosts named `forge` and `atlas` also run Fastfetch at startup. Mise selects the Node, Python, Go, Rust, Java, Bun, and pnpm versions; fnm, SDKMAN activation, and direnv hooks are no longer needed.
 
 ## Tracked configuration
 
