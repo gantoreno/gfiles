@@ -1,0 +1,5 @@
+# Local service credential written by OpenCode.
+service.json
+
+# Orca installs and manages its OpenCode status plugins on startup.
+plugins/orca-*

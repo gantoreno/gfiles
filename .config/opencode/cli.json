@@ -1,0 +1,9 @@
+{
+  "$schema": "https://opencode.ai/v2/cli.json",
+  "theme": {
+    "name": "opencode"
+  },
+  "plugins": [
+    "file:///Users/gabrielmoreno/.config/opencode/plugins/orca-opencode-status-tui/tui.js"
+  ]
+}

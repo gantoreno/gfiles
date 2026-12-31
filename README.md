@@ -20,7 +20,7 @@ My personal macOS and Linux dotfiles for a small, terminal-first development env
 - **Terminal:** [Ghostty](https://ghostty.org/) with Tokyo Night
 - **Shell:** [Zsh](https://www.zsh.org/) with [Oh My Zsh](https://ohmyz.sh/) and the [Starship](https://starship.rs/) prompt
 - **Editor:** [Neovim](https://neovim.io/) with [LazyVim](https://www.lazyvim.org/), Tokyo Night, and Sidekick
-- **AI tooling:** Codex CLI, Claude Code, [Antigravity CLI](https://github.com/google-antigravity/antigravity-cli), and [Ollama](https://ollama.com/)
+- **AI tooling:** Codex CLI, Claude Code, [OpenCode](https://opencode.ai/), [Antigravity CLI](https://github.com/google-antigravity/antigravity-cli), and [Ollama](https://ollama.com/)
 
 The shell activates mise, through the Oh My Zsh plugin, and zoxide. Every host uses the Starship prompt; the hosts named `forge` and `atlas` also run Fastfetch at startup. Mise selects the Node, Python, Go, Rust, Java, Bun, and pnpm versions; fnm, SDKMAN activation, and direnv hooks are no longer needed.
 
@@ -34,6 +34,7 @@ The repository mirrors the home directory: each path below is the same here and 
 | `.zshrc` | Interactive shell, PATH, plugins, and aliases |
 | `.config/ghostty` | Terminal appearance and window defaults |
 | `.config/nvim` | LazyVim configuration and plugin lockfile |
+| `.config/opencode` | OpenCode CLI/TUI settings |
 | `.config/mise/config.toml` | Personal tool versions and mise settings |
 | `.claude/settings.json.tera` | Template for Claude Code settings and enabled plugins |
 
@@ -83,7 +84,7 @@ Homebrew's Linux bottles are built on Ubuntu 24.04 and can require glibc up to 2
 
 ## Tools and updates
 
-The declared tools cover the terminal environment in this repository: language runtimes, pnpm, Yarn (classic), uv, Starship, Fastfetch, lazygit, zoxide, ripgrep, fd, fzf, GitHub CLI, flyctl, mkcert, Caddy, Vercel CLI, 1Password CLI, aws-mfa, Codex CLI, Claude Code, and Antigravity CLI (`agy`), plus Git, GCC, Zsh, Neovim, and Ollama as native packages. Neovim is installed by `mise bootstrap` through `brew:neovim`, and its configuration is linked to `~/.config/nvim`. Existing Neovim installations, including Homebrew HEAD builds, are preserved. aws-mfa is installed with the pipx backend, which uses the declared uv. This is a curated tool list, not a snapshot of every application installed on the Mac.
+The declared tools cover the terminal environment in this repository: language runtimes, pnpm, Yarn (classic), uv, Starship, Fastfetch, lazygit, zoxide, ripgrep, fd, fzf, GitHub CLI, flyctl, mkcert, Caddy, Vercel CLI, 1Password CLI, aws-mfa, Codex CLI, Claude Code, OpenCode, and Antigravity CLI (`agy`), plus Git, GCC, Zsh, Neovim, and Ollama as native packages. Neovim is installed by `mise bootstrap` through `brew:neovim`, and its configuration is linked to `~/.config/nvim`. Existing Neovim installations, including Homebrew HEAD builds, are preserved. aws-mfa is installed with the pipx backend, which uses the declared uv. This is a curated tool list, not a snapshot of every application installed on the Mac.
 
 The `brew:gcc` package uses versioned executables on both macOS and Linux, such as `gcc-16` and `g++-16`. It does not provide an unversioned `gcc` command. Check with `gcc-16 --version` (adjust the suffix for the installed major version), and select it for builds with `CC=gcc-16 CXX=g++-16`. On macOS, `/usr/bin/gcc` is Apple Clang.
 
@@ -107,7 +108,7 @@ Development tools track `latest`, except Node (`lts`), Java (the `jetbrains-jcef
 
 ## Dotfiles
 
-Mise creates explicit file and directory symlinks from the `[dotfiles]` table in `mise.toml`; only listed paths are managed. `~/.claude/settings.json` is the exception: it is rendered from a template, so it is a regular file. Whole-directory links mean files an application creates in `~/.config/nvim` or `~/.config/ghostty` land in this repository.
+Mise creates explicit file and directory symlinks from the `[dotfiles]` table in `mise.toml`; only listed paths are managed. `~/.claude/settings.json` is the exception: it is rendered from a template, so it is a regular file. Whole-directory links mean files an application creates in `~/.config/nvim`, `~/.config/ghostty`, or `~/.config/opencode` land in this repository. In `~/.config/opencode`, the local `service.json` credential and Orca-managed `plugins/orca-*` files are ignored by Git.
 
 ```sh
 mise bootstrap dotfiles apply --dry-run
@@ -122,6 +123,7 @@ Existing real files or directories at a target cause a conflict. Back them up ou
 - On macOS, `mise bootstrap` installs Ghostty through `brew-cask:ghostty` and leaves updates to Ghostty. On Linux, the same command installs the [community AppImage](https://github.com/pkgforge-dev/ghostty-appimage) for x86_64 or ARM64. Run `ghostty` from a new Zsh shell and update it with `mise upgrade github:pkgforge-dev/ghostty-appimage`. The AppImage does not install a desktop launcher.
 - Install VS Code and other desktop applications separately on both platforms. The shell uses Neovim as its editor when `code` is unavailable.
 - LazyVim installs its plugins when Neovim starts.
+- Orca registers its status plugins in OpenCode's `cli.json` and `tui.json` with absolute paths under the current home directory, and writes the plugin files into `~/.config/opencode/plugins` on startup. The tracked JSON files keep those entries; Orca updates them on another machine.
 - Ollama's service and models are separate from its CLI installation.
 - Claude Code uses Amazon Bedrock. Its token lives in an untracked `~/.zshrc.local`, which `.zshrc` sources. Create it before bootstrapping, then open a new shell:
 
