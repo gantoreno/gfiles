@@ -42,6 +42,7 @@ op = "latest"
 codex = "latest"
 agy = "latest"
 claude = "latest"
+opencode = "latest"
 
 # Community AppImages for Linux. macOS uses the Homebrew cask in mise.toml.
 [tools."github:pkgforge-dev/ghostty-appimage"]
