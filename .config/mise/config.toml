@@ -40,6 +40,7 @@ op = "latest"
 # pipx installs through uv when it is available.
 "pipx:aws-mfa" = "latest"
 codex = "latest"
+grok = "latest"
 agy = "latest"
 claude = "latest"
 opencode = "latest"
